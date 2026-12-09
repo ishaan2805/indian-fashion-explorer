@@ -1,0 +1,6 @@
+arrangement,CLIP neighbour sim,colour neighbour sim,same articleType %,same baseColour %
+Original order (CSV),0.832,0.575,36.087,5.565
+Random order,0.829,0.576,34.609,6.435
+Similarity order (CLIP),0.882,0.594,61.565,7.478
+Similarity order (colour),0.844,0.731,37.913,13.826
+"By label (category, then colour)",0.869,0.632,81.565,41.478

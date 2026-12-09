@@ -1,0 +1,19 @@
+# Step 1 (prepare_dataset.py)
+pandas>=2.0
+numpy>=1.24
+Pillow>=10.1,<11
+tqdm>=4.65
+
+# Step 2 (extract_features.py)
+torch
+open_clip_torch
+
+# Step 3 (visual_analysis.py, grid_generator.py)
+scipy
+
+# Step 4 (app_gradio.py, app_streamlit.py)  -- versions pinned on purpose, they work together
+gradio==4.44.1
+streamlit==1.50.0
+streamlit-image-coordinates==0.2.2
+huggingface_hub<1.0
+pydantic==2.10.6

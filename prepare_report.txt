@@ -1,0 +1,10 @@
+PREPARE DATASET REPORT
+CSV rows loaded cleanly:        44,424
+Broken CSV rows skipped:        22
+Rows after cleaning/dedupe:     44,424
+Rows used in this run:          44,424
+Images missing:                 5
+Images unreadable (corrupt):    0
+Final usable items:             44,419
+Ethnic-usage items in final:    3,208
+Thumbnail size:                 128x128

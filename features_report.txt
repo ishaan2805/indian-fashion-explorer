@@ -1,0 +1,4 @@
+FEATURE EXTRACTION REPORT
+Items: 44,419
+Colour features: shape (44419, 52), 25 s
+CLIP (ViT-B-32-quickgelu, openai) on mps: shape (44419, 512), 307 s
