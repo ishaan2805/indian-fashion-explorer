@@ -10,6 +10,8 @@ How to use it:
      and you see its details and the look-alikes below.
   3. Change the arrangement or the similarity method and watch how the look-alikes move.
   4. The "Text search" tab finds products from a few words (CLIP).
+  5. "Find by photo" finds catalogue look-alikes of your own photo.
+  6. "Surprises" shows where the pictures and the shop's labels disagree (run find_surprises.py once first).
 
 All the real work happens in app_core.py and visual_analysis.py, which the Gradio app shares.
 """
@@ -133,7 +135,8 @@ except core.GridError as e:
     st.error(str(e))
     st.stop()
 
-tab_explore, tab_search, tab_about = st.tabs(["Grid explorer", "Text search", "About"])
+tab_explore, tab_search, tab_photo, tab_surprise, tab_about = st.tabs(
+    ["Grid explorer", "Text search", "Find by photo", "Surprises", "About"])
 
 # ================================================================ GRID EXPLORER
 with tab_explore:
@@ -217,6 +220,58 @@ with tab_search:
                         st.image(core.thumb(i, 128), caption=core.caption(i, s, "clip"), width=150)
                         st.button("Open", key=f"sopen_{start + j}_{int(i)}",
                                   on_click=pick_from_search, args=(int(i),))
+
+# ================================================================ FIND BY PHOTO
+with tab_photo:
+    st.markdown("Upload any photo, for example a kurta or a pair of shoes you own. "
+                "The look-alike setting in the sidebar (CLIP, colour or blend) decides what *similar* means. "
+                "One product on a plain background works best.")
+    if ss.notice:
+        st.success(ss.notice)
+    p1, p2 = st.columns([1, 3], gap="large")
+    with p1:
+        upload = st.file_uploader("Your photo", type=["jpg", "jpeg", "png", "webp"])
+        if upload is not None:
+            from PIL import Image
+            photo = Image.open(upload).convert("RGB")
+            st.image(photo, width=240)
+    with p2:
+        if upload is not None:
+            with st.spinner("Looking for look-alikes (the first search loads the CLIP model) ..."):
+                p_top, p_scores, p_msg = core.photo_search(photo, method, blend, 24)
+            if p_msg:
+                st.warning(p_msg)
+            else:
+                st.markdown(f"The {len(p_top)} catalogue products closest to your photo. "
+                            "Click **Open** to look at one in the grid explorer.")
+                per_row = 6
+                for start in range(0, len(p_top), per_row):
+                    cols = st.columns(per_row)
+                    for j, (i, s) in enumerate(zip(p_top[start:start + per_row], p_scores[start:start + per_row])):
+                        with cols[j]:
+                            st.image(core.thumb(i, 128), caption=core.caption(i, s, method), width=130)
+                            st.button("Open", key=f"popen_{start + j}_{int(i)}",
+                                      on_click=pick_from_search, args=(int(i),))
+
+# ================================================================ SURPRISES
+with tab_surprise:
+    intro, t1, t2, t3, outro = core.surprises_parts()
+    st.markdown(intro)
+    for col, part in zip(st.columns(3), (t1, t2, t3)):
+        col.markdown(part)
+    if outro:
+        st.markdown(outro)
+    choices = core.surprise_choices()
+    if choices:
+        pick = st.selectbox("Odd ones out", choices)
+        items = core.surprise_items(pick)
+        per_row = 8
+        for start in range(0, len(items), per_row):
+            cols = st.columns(per_row)
+            for j, i in enumerate(items[start:start + per_row]):
+                with cols[j]:
+                    st.image(core.thumb(i, 128), caption=core.label_caption(i), width=120)
+                    st.button("Open", key=f"uopen_{start + j}_{i}", on_click=pick_from_search, args=(i,))
 
 # ================================================================ ABOUT
 with tab_about:

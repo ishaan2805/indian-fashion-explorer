@@ -1,0 +1,718 @@
+type_a,type_b,lookalike_links,mixup_%
+Casual Shoes,Sports Shoes,7707,37.9
+Tops,Tshirts,7702,43.7
+Flats,Heels,4518,90.4
+Casual Shoes,Formal Shoes,2868,45.0
+Shirts,Tshirts,2706,8.4
+Flip Flops,Sandals,2146,23.9
+Kurtas,Kurtis,1953,83.5
+Clutches,Wallets,1733,59.8
+Heels,Sandals,1454,16.2
+Shirts,Tops,1431,8.1
+Flip Flops,Heels,1336,14.6
+Kurtas,Tunics,1237,54.0
+Flats,Flip Flops,1101,22.0
+Innerwear Vests,Tshirts,1072,44.3
+Tops,Tunics,999,43.6
+Free Gifts,Watches,956,105.1
+Jeans,Trousers,929,17.5
+Sweaters,Tshirts,902,32.6
+Kurtas,Tops,872,4.9
+Flats,Sandals,844,16.9
+Casual Shoes,Heels,844,6.4
+Casual Shoes,Sandals,826,9.2
+Sweatshirts,Tshirts,808,28.4
+Deodorant,Perfume and Body Mist,806,23.2
+Clutches,Handbags,801,27.6
+Jackets,Sweatshirts,798,30.9
+Sandals,Sports Sandals,785,117.2
+Dresses,Tops,778,16.8
+Handbags,Wallets,695,7.4
+Kurtis,Tops,693,29.6
+Casual Shoes,Flats,685,13.7
+Dresses,Nightdress,662,35.0
+Handbags,Laptop Bag,627,76.5
+Capris,Shorts,612,35.0
+Dresses,Kurtas,609,13.1
+Duffel Bag,Handbags,585,66.5
+Sweaters,Tops,579,20.9
+Briefs,Trunk,566,40.4
+Capris,Track Pants,486,27.8
+Backpacks,Handbags,471,6.5
+Sweaters,Sweatshirts,469,16.9
+Dresses,Tunics,457,20.0
+Cufflinks,Earrings,441,41.6
+Track Pants,Trousers,432,14.2
+Jackets,Tshirts,371,14.4
+Capris,Jeans,367,21.0
+Bangle,Bracelet,334,50.6
+Jackets,Shirts,332,12.9
+Shorts,Skirts,330,25.8
+Kurtas,Shirts,329,1.8
+Kurta Sets,Kurtas,298,31.7
+Shirts,Sweaters,298,10.8
+Lounge Pants,Track Pants,296,48.5
+Jackets,Sweaters,294,11.4
+Dupatta,Kurtas,280,24.1
+Kurtis,Tunics,264,11.5
+Fragrance Gift Set,Perfume and Body Mist,256,44.9
+Deodorant,Fragrance Gift Set,248,43.5
+Jeans,Leggings,246,13.9
+Jeans,Track Pants,245,8.1
+Free Gifts,Sarees,244,26.8
+Capris,Leggings,236,13.5
+Casual Shoes,Flip Flops,235,2.6
+Sweatshirts,Tops,231,8.1
+Necklace and Chains,Pendant,231,14.4
+Dresses,Skirts,228,17.8
+Dupatta,Stoles,214,23.8
+Jewellery Set,Necklace and Chains,202,34.8
+Kurtas,Nightdress,200,10.6
+Lip Gloss,Lipstick,199,13.8
+Sandals,Sports Shoes,198,2.2
+Bangle,Belts,196,23.1
+Earrings,Pendant,193,11.0
+Free Gifts,Sunglasses,177,19.5
+Belts,Bracelet,172,26.1
+Kurtis,Shirts,172,7.4
+Jackets,Tops,169,6.6
+Duffel Bag,Laptop Bag,164,20.0
+Innerwear Vests,Tops,156,6.4
+Shorts,Track Pants,156,5.1
+Kurtas,Tshirts,152,0.8
+Nail Polish,Perfume and Body Mist,151,4.6
+Bangle,Ring,147,17.3
+Scarves,Stoles,147,16.3
+Night suits,Tshirts,146,10.4
+Shirts,Tunics,143,6.2
+Backpacks,Laptop Bag,139,17.0
+Boxers,Shorts,137,26.3
+Dresses,Tshirts,135,2.9
+Jewellery Set,Pendant,134,23.1
+Jeans,Shorts,133,2.4
+Scarves,Tops,128,10.8
+Foundation and Primer,Highlighter and Blush,124,23.4
+Shorts,Trunk,121,8.6
+Shorts,Trousers,119,2.2
+Nightdress,Tops,118,6.2
+Laptop Bag,Wallets,118,14.4
+Formal Shoes,Sandals,118,1.9
+Face Moisturisers,Perfume and Body Mist,118,19.3
+Foundation and Primer,Perfume and Body Mist,118,15.5
+Kajal and Eyeliner,Lip Gloss,116,11.4
+Lip Gloss,Perfume and Body Mist,108,7.5
+Pendant,Ring,105,8.9
+Tshirts,Tunics,101,4.4
+Kurtas,Stoles,100,11.1
+Night suits,Tops,100,7.1
+Capris,Trousers,100,5.7
+Boxers,Trunk,99,19.0
+Flip Flops,Sports Sandals,97,14.5
+Formal Shoes,Sports Shoes,95,1.5
+Night suits,Nightdress,93,6.6
+Nightdress,Tunics,90,4.8
+Leggings,Trousers,87,4.9
+Dupatta,Kurta Sets,86,9.1
+Lounge Pants,Trousers,84,13.8
+Briefs,Tshirts,82,1.0
+Skirts,Tops,81,6.3
+Formal Shoes,Heels,80,1.3
+Jeans,Lounge Pants,80,13.1
+Flats,Formal Shoes,79,1.6
+Perfume and Body Mist,Wallets,79,1.3
+Leggings,Track Pants,77,4.4
+Flats,Sports Sandals,77,11.5
+Handbags,Tops,75,0.4
+Night suits,Shorts,75,5.3
+Shirts,Sweatshirts,74,2.6
+Backpacks,Duffel Bag,73,8.3
+Kurtis,Tshirts,70,3.0
+Caps,Tshirts,70,2.5
+Deodorant,Face Moisturisers,70,11.5
+Deodorant,Free Gifts,69,7.6
+Kajal and Eyeliner,Nail Polish,66,6.5
+Lounge Pants,Shorts,65,10.7
+Bracelet,Ring,65,9.8
+Earrings,Ring,64,5.4
+Dresses,Kurtis,64,2.7
+Heels,Sports Shoes,62,0.5
+Leggings,Shorts,62,3.5
+Face Moisturisers,Foundation and Primer,61,10.0
+Capris,Lounge Pants,59,9.7
+Belts,Ring,58,4.9
+Foundation and Primer,Nail Polish,57,7.5
+Bra,Tops,54,1.1
+Heels,Sports Sandals,54,8.1
+Free Gifts,Handbags,53,5.8
+Belts,Kurtas,52,0.6
+Cufflinks,Pendant,51,4.8
+Leggings,Skirts,51,4.0
+Free Gifts,Wallets,49,5.4
+Cufflinks,Ring,49,4.6
+Kajal and Eyeliner,Ties,49,4.8
+Jeans,Skirts,49,3.8
+Stoles,Tops,48,5.3
+Leggings,Lounge Pants,47,7.7
+Pendant,Watches,46,2.6
+Capris,Skirts,43,3.4
+Flip Flops,Sports Shoes,41,0.4
+Face Moisturisers,Highlighter and Blush,41,7.7
+Deodorant,Foundation and Primer,40,5.3
+Backpacks,Caps,40,1.4
+Casual Shoes,Sports Sandals,38,5.7
+Pendant,Perfume and Body Mist,38,2.2
+Accessory Gift Set,Socks,38,3.9
+Scarves,Shirts,38,3.2
+Bra,Briefs,38,0.8
+Earrings,Perfume and Body Mist,37,0.9
+Deodorant,Lip Gloss,37,2.6
+Kajal and Eyeliner,Lipstick,36,3.5
+Handbags,Perfume and Body Mist,36,0.6
+Bangle,Earrings,36,4.2
+Kurtas,Sweaters,36,1.3
+Jeans,Tops,35,0.6
+Flats,Sports Shoes,35,0.7
+Backpacks,Tshirts,34,0.5
+Highlighter and Blush,Lip Gloss,34,6.4
+Shorts,Tshirts,34,0.6
+Clutches,Duffel Bag,33,3.8
+Foundation and Primer,Lip Gloss,33,4.3
+Perfume and Body Mist,Watches,33,0.5
+Clutches,Perfume and Body Mist,32,1.1
+Bracelet,Earrings,32,4.8
+Backpacks,Free Gifts,31,3.4
+Free Gifts,Ties,30,3.3
+Shorts,Tops,30,0.5
+Highlighter and Blush,Perfume and Body Mist,29,5.5
+Clutches,Laptop Bag,29,3.5
+Casual Shoes,Wallets,29,0.3
+Dupatta,Kurtis,29,2.5
+Kurtas,Leggings,28,1.6
+Dresses,Handbags,28,0.6
+Dresses,Shirts,28,0.6
+Duffel Bag,Wallets,28,3.2
+Jeans,Tshirts,27,0.4
+Kurta Sets,Nightdress,27,2.9
+Cufflinks,Wallets,27,2.5
+Belts,Wallets,27,0.3
+Belts,Watches,27,0.3
+Dresses,Sarees,27,0.6
+Caps,Handbags,26,0.9
+Lip Gloss,Nail Polish,26,1.8
+Briefs,Shorts,26,0.5
+Belts,Free Gifts,26,2.9
+Handbags,Tshirts,26,0.1
+Foundation and Primer,Lipstick,25,3.3
+Flip Flops,Shirts,25,0.3
+Accessory Gift Set,Highlighter and Blush,25,4.7
+Highlighter and Blush,Lipstick,25,4.7
+Clutches,Free Gifts,25,2.7
+Kurtis,Sweaters,25,1.1
+Clutches,Watches,25,0.9
+Belts,Handbags,25,0.3
+Shirts,Shorts,25,0.5
+Nightdress,Sarees,24,1.3
+Scarves,Sweaters,24,2.0
+Wallets,Watches,23,0.2
+Accessory Gift Set,Watches,23,2.4
+Dupatta,Tops,23,2.0
+Flats,Socks,23,0.5
+Clutches,Cufflinks,23,2.2
+Kurtas,Skirts,22,1.7
+Bracelet,Pendant,22,3.3
+Clutches,Pendant,22,1.2
+Capris,Tops,21,1.2
+Boxers,Briefs,21,4.0
+Free Gifts,Socks,20,2.2
+Jackets,Jeans,20,0.8
+Jackets,Tunics,20,0.9
+Sports Sandals,Sports Shoes,20,3.0
+Nightdress,Tshirts,20,1.1
+Kajal and Eyeliner,Perfume and Body Mist,20,2.0
+Belts,Clutches,20,0.7
+Track Pants,Tshirts,20,0.7
+Deodorant,Nail Polish,19,0.6
+Free Gifts,Lipstick,19,2.1
+Jackets,Kurtas,19,0.7
+Briefs,Skirts,19,1.5
+Jeans,Night suits,19,1.3
+Face Moisturisers,Fragrance Gift Set,19,3.3
+Caps,Socks,19,0.7
+Backpacks,Tops,19,0.3
+Clutches,Earrings,19,0.7
+Handbags,Kajal and Eyeliner,19,1.9
+Perfume and Body Mist,Tshirts,19,0.3
+Belts,Caps,18,0.6
+Kurtas,Night suits,18,1.3
+Skirts,Tshirts,18,1.4
+Foundation and Primer,Kajal and Eyeliner,18,2.4
+Highlighter and Blush,Kajal and Eyeliner,18,3.4
+Kurta Sets,Night suits,18,1.9
+Bangle,Cufflinks,18,2.1
+Handbags,Skirts,18,1.4
+Foundation and Primer,Fragrance Gift Set,17,3.0
+Kurtis,Nightdress,17,0.9
+Cufflinks,Perfume and Body Mist,17,1.6
+Flip Flops,Perfume and Body Mist,17,0.3
+Scarves,Wallets,17,1.4
+Earrings,Watches,16,0.4
+Flats,Handbags,16,0.3
+Backpacks,Sports Shoes,16,0.2
+Leggings,Night suits,16,1.1
+Shorts,Socks,16,0.3
+Bra,Nightdress,16,0.8
+Night suits,Track Pants,16,1.1
+Scarves,Tshirts,15,1.3
+Jeans,Shirts,15,0.2
+Dupatta,Tunics,15,1.3
+Caps,Shirts,15,0.5
+Capris,Trunk,15,1.1
+Flip Flops,Socks,15,0.2
+Flip Flops,Shorts,15,0.3
+Sweaters,Tunics,15,0.7
+Capris,Tshirts,15,0.9
+Deodorant,Kajal and Eyeliner,14,1.4
+Handbags,Pendant,14,0.8
+Perfume and Body Mist,Ring,14,1.2
+Bangle,Clutches,14,1.6
+Backpacks,Clutches,14,0.5
+Lipstick,Perfume and Body Mist,14,0.4
+Dresses,Shorts,14,0.3
+Caps,Clutches,14,0.5
+Bracelet,Clutches,14,2.1
+Innerwear Vests,Shirts,14,0.6
+Cufflinks,Kajal and Eyeliner,14,1.4
+Deodorant,Lipstick,14,0.4
+Kurta Sets,Sarees,13,1.4
+Handbags,Shorts,13,0.2
+Dresses,Innerwear Vests,13,0.5
+Bracelet,Cufflinks,13,2.0
+Backpacks,Wallets,13,0.2
+Skirts,Tunics,13,1.0
+Dresses,Night suits,13,0.9
+Backpacks,Socks,13,0.2
+Sunglasses,Tunics,13,0.6
+Socks,Watches,12,0.2
+Briefs,Wallets,12,0.1
+Bracelet,Handbags,12,1.8
+Lounge Pants,Night suits,12,2.0
+Kurta Sets,Shirts,12,1.3
+Face Moisturisers,Lip Gloss,12,2.0
+Cufflinks,Watches,12,1.1
+Night suits,Tunics,12,0.9
+Kurta Sets,Tunics,12,1.3
+Kurtas,Sweatshirts,11,0.4
+Kurtis,Stoles,11,1.2
+Dresses,Dupatta,11,0.9
+Kurta Sets,Tops,11,1.2
+Briefs,Sports Shoes,11,0.1
+Free Gifts,Tshirts,11,1.2
+Face Moisturisers,Kajal and Eyeliner,11,1.8
+Handbags,Watches,11,0.1
+Dupatta,Scarves,11,0.9
+Backpacks,Casual Shoes,11,0.2
+Handbags,Shirts,11,0.1
+Flip Flops,Tshirts,11,0.1
+Leggings,Tshirts,11,0.6
+Bracelet,Perfume and Body Mist,11,1.7
+Backpacks,Flip Flops,11,0.2
+Skirts,Wallets,10,0.8
+Casual Shoes,Ties,10,0.4
+Night suits,Shirts,10,0.7
+Bracelet,Kajal and Eyeliner,10,1.5
+Handbags,Heels,10,0.1
+Flats,Perfume and Body Mist,10,0.2
+Trousers,Tshirts,10,0.2
+Tops,Watches,10,0.1
+Flats,Ring,10,0.8
+Accessory Gift Set,Wallets,10,1.0
+Backpacks,Dresses,10,0.2
+Earrings,Tshirts,10,0.2
+Kajal and Eyeliner,Pendant,10,1.0
+Kurta Sets,Stoles,10,1.1
+Shirts,Wallets,10,0.1
+Ring,Watches,10,0.8
+Earrings,Kajal and Eyeliner,10,1.0
+Bracelet,Caps,10,1.5
+Dresses,Kurta Sets,9,1.0
+Skirts,Trousers,9,0.7
+Briefs,Clutches,9,0.3
+Dupatta,Leggings,9,0.8
+Bangle,Pendant,9,1.1
+Leggings,Tops,9,0.5
+Briefs,Handbags,9,0.1
+Kajal and Eyeliner,Wallets,9,0.9
+Innerwear Vests,Socks,9,0.4
+Shirts,Trousers,9,0.2
+Jackets,Scarves,9,0.8
+Scarves,Socks,9,0.8
+Jackets,Kurtis,8,0.3
+Pendant,Tops,8,0.5
+Kurtas,Sarees,8,0.2
+Nightdress,Skirts,8,0.6
+Highlighter and Blush,Wallets,8,1.5
+Necklace and Chains,Tops,8,0.5
+Dupatta,Nightdress,8,0.7
+Bangle,Heels,8,0.9
+Casual Shoes,Dresses,8,0.2
+Kurta Sets,Kurtis,8,0.9
+Socks,Tops,8,0.1
+Handbags,Socks,8,0.1
+Cufflinks,Heels,8,0.8
+Flip Flops,Handbags,8,0.1
+Lounge Pants,Tops,8,1.3
+Casual Shoes,Jackets,8,0.3
+Pendant,Tshirts,8,0.5
+Belts,Sunglasses,8,0.1
+Deodorant,Watches,8,0.2
+Clutches,Highlighter and Blush,8,1.5
+Formal Shoes,Wallets,7,0.1
+Earrings,Wallets,7,0.2
+Cufflinks,Handbags,7,0.7
+Bra,Formal Shoes,7,0.1
+Capris,Socks,7,0.4
+Casual Shoes,Sweaters,7,0.3
+Stoles,Tunics,7,0.8
+Jackets,Trousers,7,0.3
+Belts,Socks,7,0.1
+Bra,Heels,7,0.1
+Heels,Perfume and Body Mist,7,0.1
+Jackets,Stoles,7,0.8
+Bra,Tshirts,7,0.1
+Casual Shoes,Tshirts,7,0.0
+Night suits,Trousers,7,0.5
+Kurtis,Sweatshirts,7,0.3
+Dresses,Sweaters,6,0.2
+Lipstick,Nail Polish,6,0.2
+Fragrance Gift Set,Nail Polish,6,1.1
+Socks,Wallets,6,0.1
+Cufflinks,Nail Polish,6,0.6
+Shirts,Sports Shoes,6,0.0
+Scarves,Tunics,6,0.5
+Backpacks,Perfume and Body Mist,6,0.1
+Handbags,Ring,6,0.5
+Dresses,Free Gifts,6,0.7
+Caps,Sunglasses,6,0.2
+Pendant,Socks,6,0.3
+Bangle,Flip Flops,6,0.7
+Skirts,Trunk,6,0.5
+Clutches,Skirts,6,0.5
+Heels,Ring,6,0.5
+Clutches,Tops,6,0.2
+Dresses,Jeans,6,0.1
+Flip Flops,Pendant,6,0.3
+Bangle,Handbags,6,0.7
+Scarves,Sweatshirts,6,0.5
+Face Moisturisers,Nail Polish,6,1.0
+Bangle,Flats,5,0.6
+Backpacks,Belts,5,0.1
+Innerwear Vests,Night suits,5,0.4
+Caps,Wallets,5,0.2
+Clutches,Tshirts,5,0.2
+Dupatta,Jackets,5,0.4
+Leggings,Nightdress,5,0.3
+Bangle,Perfume and Body Mist,5,0.6
+Bangle,Caps,5,0.6
+Dresses,Perfume and Body Mist,5,0.1
+Shirts,Skirts,5,0.4
+Tshirts,Watches,5,0.0
+Duffel Bag,Free Gifts,5,0.6
+Heels,Watches,5,0.0
+Innerwear Vests,Jackets,5,0.2
+Caps,Shorts,5,0.2
+Laptop Bag,Tshirts,5,0.6
+Briefs,Nightdress,5,0.3
+Casual Shoes,Socks,5,0.1
+Tops,Trousers,5,0.1
+Handbags,Trunk,5,0.4
+Perfume and Body Mist,Tops,5,0.1
+Accessory Gift Set,Perfume and Body Mist,5,0.5
+Caps,Scarves,5,0.4
+Clutches,Ring,5,0.4
+Leggings,Stoles,5,0.6
+Bracelet,Watches,5,0.8
+Tshirts,Wallets,5,0.1
+Innerwear Vests,Kurtas,5,0.2
+Earrings,Jewellery Set,5,0.9
+Pendant,Wallets,5,0.3
+Dresses,Trousers,5,0.1
+Nightdress,Trousers,4,0.2
+Earrings,Socks,4,0.1
+Dupatta,Night suits,4,0.3
+Stoles,Sweaters,4,0.4
+Trousers,Watches,4,0.1
+Caps,Jackets,4,0.2
+Sports Shoes,Tshirts,4,0.0
+Shorts,Tunics,4,0.2
+Bangle,Jewellery Set,4,0.7
+Cufflinks,Jewellery Set,4,0.7
+Caps,Skirts,4,0.3
+Sarees,Sports Shoes,4,0.1
+Flip Flops,Wallets,4,0.0
+Backpacks,Shirts,4,0.1
+Kurta Sets,Leggings,4,0.4
+Earrings,Flip Flops,4,0.1
+Cufflinks,Tshirts,4,0.4
+Backpacks,Skirts,4,0.3
+Backpacks,Sandals,4,0.1
+Clutches,Deodorant,4,0.1
+Caps,Perfume and Body Mist,4,0.1
+Highlighter and Blush,Nail Polish,4,0.8
+Free Gifts,Perfume and Body Mist,4,0.4
+Dresses,Jackets,4,0.2
+Innerwear Vests,Sweatshirts,4,0.2
+Earrings,Necklace and Chains,4,0.2
+Cufflinks,Flip Flops,4,0.4
+Jewellery Set,Watches,4,0.7
+Clutches,Heels,4,0.1
+Kurtis,Scarves,4,0.3
+Dresses,Leggings,4,0.2
+Sarees,Stoles,4,0.4
+Earrings,Lip Gloss,4,0.3
+Cufflinks,Sunglasses,4,0.4
+Handbags,Sports Shoes,3,0.0
+Flats,Pendant,3,0.2
+Sports Shoes,Wallets,3,0.0
+Necklace and Chains,Watches,3,0.2
+Handbags,Sunglasses,3,0.0
+Backpacks,Flats,3,0.1
+Casual Shoes,Watches,3,0.0
+Pendant,Ties,3,0.2
+Perfume and Body Mist,Sandals,3,0.0
+Sarees,Tshirts,3,0.1
+Deodorant,Handbags,3,0.1
+Capris,Night suits,3,0.2
+Perfume and Body Mist,Shorts,3,0.1
+Dresses,Watches,3,0.1
+Lounge Pants,Tshirts,3,0.5
+Fragrance Gift Set,Kajal and Eyeliner,3,0.5
+Clutches,Sandals,3,0.1
+Belts,Highlighter and Blush,3,0.6
+Belts,Kurtis,3,0.1
+Sandals,Wallets,3,0.0
+Dupatta,Sports Shoes,3,0.3
+Cufflinks,Socks,3,0.3
+Shirts,Track Pants,3,0.1
+Bracelet,Necklace and Chains,3,0.5
+Belts,Cufflinks,3,0.3
+Belts,Briefs,3,0.0
+Heels,Wallets,3,0.0
+Sarees,Watches,3,0.1
+Heels,Socks,3,0.0
+Duffel Bag,Tshirts,3,0.3
+Stoles,Watches,3,0.3
+Caps,Sandals,3,0.1
+Sweatshirts,Tunics,3,0.1
+Cufflinks,Foundation and Primer,3,0.4
+Clutches,Jewellery Set,3,0.5
+Stoles,Sweatshirts,3,0.3
+Highlighter and Blush,Watches,3,0.6
+Shirts,Stoles,3,0.3
+Bangle,Watches,3,0.4
+Ties,Tops,3,0.1
+Caps,Jeans,3,0.1
+Clutches,Dresses,2,0.1
+Belts,Perfume and Body Mist,2,0.0
+Briefs,Socks,2,0.0
+Bangle,Shorts,2,0.2
+Sports Shoes,Stoles,2,0.2
+Lip Gloss,Wallets,2,0.1
+Dresses,Stoles,2,0.2
+Backpacks,Stoles,2,0.2
+Ring,Socks,2,0.2
+Bracelet,Jewellery Set,2,0.3
+Dresses,Socks,2,0.0
+Nightdress,Track Pants,2,0.1
+Jackets,Watches,2,0.1
+Skirts,Socks,2,0.2
+Flip Flops,Formal Shoes,2,0.0
+Sweaters,Watches,2,0.1
+Jackets,Track Pants,2,0.1
+Earrings,Heels,2,0.0
+Sandals,Shorts,2,0.0
+Free Gifts,Nightdress,2,0.2
+Caps,Flip Flops,2,0.1
+Face Moisturisers,Lipstick,2,0.3
+Highlighter and Blush,Sandals,2,0.4
+Innerwear Vests,Scarves,2,0.2
+Handbags,Jeans,2,0.0
+Bra,Handbags,2,0.0
+Ties,Watches,2,0.1
+Jackets,Leggings,2,0.1
+Highlighter and Blush,Pendant,2,0.4
+Socks,Ties,2,0.1
+Kurtas,Scarves,2,0.2
+Kurtas,Lounge Pants,2,0.3
+Lounge Pants,Skirts,2,0.3
+Fragrance Gift Set,Highlighter and Blush,2,0.4
+Innerwear Vests,Sweaters,2,0.1
+Sweatshirts,Track Pants,2,0.1
+Casual Shoes,Perfume and Body Mist,2,0.0
+Jackets,Skirts,2,0.2
+Caps,Innerwear Vests,2,0.1
+Handbags,Jewellery Set,2,0.3
+Formal Shoes,Tshirts,2,0.0
+Bangle,Foundation and Primer,2,0.3
+Jewellery Set,Skirts,2,0.3
+Kurtas,Watches,2,0.0
+Laptop Bag,Sports Shoes,2,0.2
+Clutches,Flats,2,0.1
+Dresses,Wallets,2,0.0
+Scarves,Skirts,2,0.2
+Clutches,Innerwear Vests,2,0.1
+Clutches,Socks,2,0.1
+Kurtis,Leggings,2,0.1
+Handbags,Sandals,2,0.0
+Socks,Tshirts,2,0.0
+Leggings,Socks,2,0.1
+Caps,Sweaters,2,0.1
+Backpacks,Jeans,2,0.0
+Clutches,Flip Flops,2,0.1
+Accessory Gift Set,Clutches,2,0.2
+Briefs,Lounge Pants,2,0.3
+Cufflinks,Flats,2,0.2
+Kurtis,Watches,1,0.0
+Deodorant,Socks,1,0.0
+Deodorant,Pendant,1,0.1
+Jewellery Set,Ring,1,0.2
+Belts,Flip Flops,1,0.0
+Bracelet,Socks,1,0.2
+Belts,Flats,1,0.0
+Bracelet,Heels,1,0.2
+Deodorant,Flats,1,0.0
+Dupatta,Watches,1,0.1
+Dupatta,Sarees,1,0.1
+Belts,Heels,1,0.0
+Belts,Duffel Bag,1,0.1
+Cufflinks,Sports Shoes,1,0.1
+Sports Shoes,Sunglasses,1,0.0
+Casual Shoes,Sweatshirts,1,0.0
+Belts,Skirts,1,0.1
+Backpacks,Cufflinks,1,0.1
+Free Gifts,Kurta Sets,1,0.1
+Leggings,Trunk,1,0.1
+Flats,Watches,1,0.0
+Capris,Nightdress,1,0.1
+Caps,Duffel Bag,1,0.1
+Sweatshirts,Trousers,1,0.0
+Backpacks,Innerwear Vests,1,0.0
+Belts,Earrings,1,0.0
+Jeans,Scarves,1,0.1
+Lounge Pants,Shirts,1,0.2
+Capris,Innerwear Vests,1,0.1
+Capris,Dresses,1,0.1
+Free Gifts,Sports Shoes,1,0.1
+Fragrance Gift Set,Lip Gloss,1,0.2
+Accessory Gift Set,Fragrance Gift Set,1,0.2
+Casual Shoes,Shorts,1,0.0
+Heels,Shorts,1,0.0
+Earrings,Handbags,1,0.0
+Cufflinks,Sandals,1,0.1
+Handbags,Kurta Sets,1,0.1
+Handbags,Scarves,1,0.1
+Briefs,Caps,1,0.0
+Capris,Caps,1,0.1
+Jackets,Shorts,1,0.0
+Laptop Bag,Perfume and Body Mist,1,0.1
+Foundation and Primer,Watches,1,0.1
+Clutches,Necklace and Chains,1,0.1
+Caps,Track Pants,1,0.0
+Bra,Capris,1,0.1
+Jewellery Set,Perfume and Body Mist,1,0.2
+Bracelet,Tshirts,1,0.2
+Jackets,Nightdress,1,0.1
+Earrings,Nail Polish,1,0.0
+Flats,Wallets,1,0.0
+Dupatta,Free Gifts,1,0.1
+Earrings,Highlighter and Blush,1,0.2
+Jewellery Set,Wallets,1,0.2
+Caps,Pendant,1,0.1
+Clutches,Sports Shoes,1,0.0
+Capris,Stoles,1,0.1
+Caps,Free Gifts,1,0.1
+Caps,Cufflinks,1,0.1
+Night suits,Scarves,1,0.1
+Innerwear Vests,Track Pants,1,0.0
+Flip Flops,Skirts,1,0.1
+Duffel Bag,Socks,1,0.1
+Caps,Heels,1,0.0
+Duffel Bag,Flip Flops,1,0.1
+Duffel Bag,Sandals,1,0.1
+Caps,Leggings,1,0.1
+Caps,Stoles,1,0.1
+Free Gifts,Tunics,1,0.1
+Lounge Pants,Nightdress,1,0.2
+Nail Polish,Wallets,1,0.0
+Flats,Jewellery Set,1,0.2
+Briefs,Leggings,1,0.1
+Ring,Shorts,1,0.1
+Backpacks,Shorts,1,0.0
+Free Gifts,Stoles,1,0.1
+Nail Polish,Pendant,1,0.1
+Heels,Pendant,1,0.1
+Belts,Pendant,1,0.1
+Dresses,Track Pants,1,0.0
+Tops,Track Pants,1,0.0
+Track Pants,Tunics,1,0.0
+Face Moisturisers,Free Gifts,1,0.2
+Foundation and Primer,Free Gifts,1,0.1
+Handbags,Trousers,1,0.0
+Casual Shoes,Duffel Bag,1,0.1
+Bangle,Necklace and Chains,1,0.1
+Earrings,Lipstick,1,0.0
+Shorts,Wallets,1,0.0
+Bangle,Tops,1,0.1
+Bangle,Face Moisturisers,1,0.2
+Face Moisturisers,Flats,1,0.2
+Backpacks,Deodorant,1,0.0
+Innerwear Vests,Skirts,1,0.1
+Heels,Skirts,1,0.1
+Briefs,Flip Flops,1,0.0
+Deodorant,Innerwear Vests,1,0.0
+Innerwear Vests,Nail Polish,1,0.0
+Casual Shoes,Nightdress,1,0.1
+Leggings,Shirts,1,0.1
+Capris,Perfume and Body Mist,1,0.1
+Night suits,Sarees,1,0.1
+Leggings,Scarves,1,0.1
+Scarves,Shorts,1,0.1
+Dresses,Scarves,1,0.1
+Bracelet,Tops,1,0.2
+Innerwear Vests,Jeans,1,0.0
+Jeans,Sweaters,1,0.0
+Clutches,Scarves,1,0.1
+Heels,Scarves,1,0.1
+Ring,Scarves,1,0.1
+Bracelet,Wallets,1,0.2
+Backpacks,Bracelet,1,0.2
+Belts,Necklace and Chains,1,0.1
+Jeans,Stoles,1,0.1
+Clutches,Nail Polish,1,0.0
+Nail Polish,Socks,1,0.0
+Kajal and Eyeliner,Sunglasses,1,0.1
+Flip Flops,Kajal and Eyeliner,1,0.1
+Shorts,Sweaters,1,0.0
+Handbags,Necklace and Chains,1,0.1
+Dresses,Sweatshirts,1,0.0
+Pendant,Sunglasses,1,0.1
+Jeans,Watches,1,0.0
+Perfume and Body Mist,Socks,1,0.0
+Flats,Ties,1,0.0
+Deodorant,Tops,1,0.0
+Leggings,Tunics,1,0.1
+Bracelet,Highlighter and Blush,1,0.2
+Trousers,Tunics,1,0.0
+Kurtas,Trousers,1,0.0
+Skirts,Stoles,1,0.1
+Bra,Innerwear Vests,1,0.0
+Boxers,Trousers,1,0.2
+Jackets,Night suits,1,0.1
+Nail Polish,Ring,1,0.1
+Ring,Wallets,1,0.1
+Flip Flops,Tops,1,0.0
+Flip Flops,Sweaters,1,0.0
+Sarees,Tops,1,0.0
+Duffel Bag,Watches,1,0.1
+Laptop Bag,Watches,1,0.1
+Backpacks,Pendant,1,0.1
+Kurta Sets,Tshirts,1,0.1

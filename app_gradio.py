@@ -11,6 +11,8 @@ How to use it:
   3. Change the arrangement or the similarity method and watch how the same product's
      look-alikes move around.
   4. The "Text search" tab finds products from a few words (CLIP).
+  5. "Find by photo" finds catalogue look-alikes of your own photo.
+  6. "Surprises" shows where the pictures and the shop's labels disagree (run find_surprises.py once first).
 
 All the real work happens in app_core.py and visual_analysis.py, which the Streamlit app shares.
 """
@@ -64,6 +66,8 @@ def build_ui():
         displayed = gr.State(None)       # the settings of the grid picture that is on screen
         similar_items = gr.State([])
         search_items = gr.State([])
+        photo_items = gr.State([])
+        surprise_list = gr.State([])
 
         with gr.Row():
             # ------------------------------------------------ controls
@@ -135,6 +139,35 @@ def build_ui():
                         search_msg = gr.Markdown()
                         search_gallery = gr.Gallery(show_label=False, columns=6, rows=4, height=560,
                                                     object_fit="contain", allow_preview=False)
+
+                    with gr.Tab("Find by photo", id="photo"):
+                        gr.Markdown(
+                            "Upload any photo, for example a kurta or a pair of shoes you own. "
+                            "The look-alike setting on the left (CLIP, colour or blend) decides what *similar* means. "
+                            "One product on a plain background works best.")
+                        with gr.Row():
+                            with gr.Column(scale=1, min_width=260):
+                                photo_in = gr.Image(type="pil", label="Your photo", height=300,
+                                                    sources=["upload", "clipboard"])
+                                photo_btn = gr.Button("Find look-alikes", variant="primary")
+                            with gr.Column(scale=3):
+                                photo_msg = gr.Markdown()
+                                photo_gallery = gr.Gallery(show_label=False, columns=6, rows=3, height=470,
+                                                           object_fit="contain", allow_preview=False)
+
+                    with gr.Tab("Surprises", id="surprises"):
+                        intro, t1, t2, t3, outro = core.surprises_parts()
+                        gr.Markdown(intro)
+                        with gr.Row():
+                            gr.Markdown(t1)
+                            gr.Markdown(t2)
+                            gr.Markdown(t3)
+                        gr.Markdown(outro)
+                        choices = core.surprise_choices()
+                        surprise_pick = gr.Dropdown(choices, value=choices[0] if choices else None,
+                                                    label="Odd ones out")
+                        surprise_gallery = gr.Gallery(show_label=False, columns=8, rows=3, height=420,
+                                                      object_fit="contain", allow_preview=False)
 
                     with gr.Tab("About", id="about"):
                         gr.Markdown(core.ABOUT_MD)
@@ -234,6 +267,30 @@ def build_ui():
             return view(disp, item, meth, bl, kk, sc) + (gr.Tabs(selected="explore"),)
 
         search_gallery.select(on_search_pick, VIEW_IN + [search_items], OUT + [tabs])
+
+        # ------------------------------------------------ find by photo
+        def on_photo(image, meth, bl):
+            m = core.METHODS[meth]
+            top, scores, msg = core.photo_search(image, m, bl, 24)
+            gallery = [(core.thumb(i, 128), core.caption(i, s, m)) for i, s in zip(top, scores)]
+            if not msg:
+                msg = (f"The {len(top)} catalogue products closest to your photo "
+                       f"({meth.split(' (')[0]}). Click one to open it in the grid explorer.")
+            return gallery, [int(i) for i in top], msg
+
+        photo_out = [photo_gallery, photo_items, photo_msg]
+        photo_btn.click(on_photo, [photo_in, method, blend], photo_out)
+        photo_in.upload(on_photo, [photo_in, method, blend], photo_out)
+        photo_gallery.select(on_search_pick, VIEW_IN + [photo_items], OUT + [tabs])
+
+        # ------------------------------------------------ surprises
+        def on_surprise(choice):
+            items = core.surprise_items(choice)
+            return [(core.thumb(i, 128), core.label_caption(i)) for i in items], items
+
+        surprise_pick.change(on_surprise, surprise_pick, [surprise_gallery, surprise_list])
+        demo.load(on_surprise, surprise_pick, [surprise_gallery, surprise_list])
+        surprise_gallery.select(on_search_pick, VIEW_IN + [surprise_list], OUT + [tabs])
 
     return demo
 

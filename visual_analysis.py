@@ -6,6 +6,7 @@ lives here, so all three behave exactly the same way:
   * load_dataset()      load the table + the cached features
   * most_similar()      "find products that look like this one"
   * search_text()       "find products that match these words" (CLIP)
+  * search_image()      "find products that look like this photo" (your own photo)
   * filter_indices()    pick a subset (ethnic wear only, women only, ...)
   * arrange()           put items in a grid order (original / random / similarity / label)
   * neighbour_*()       numbers that tell how well a grid keeps similar items together
@@ -189,16 +190,18 @@ def most_similar(ds, idx, k=10, method="clip", blend=0.5, restrict=None):
 # ====================================================================
 # TEXT SEARCH (CLIP understands words as well as pictures)
 # ====================================================================
-class ClipTextEncoder:
-    """Turns a sentence into the same kind of 512 numbers as the images."""
+class ClipModel:
+    """CLIP, loaded once. It turns a sentence OR a photo into the same kind of
+    512 numbers as the catalogue images, so they can be compared directly."""
 
     def __init__(self):
         import torch
         import open_clip
         self.torch = torch
-        model, _, _ = open_clip.create_model_and_transforms(
+        model, _, preprocess = open_clip.create_model_and_transforms(
             config.CLIP_MODEL, pretrained=config.CLIP_PRETRAINED)
-        self.model = model.eval()           # CPU is fine for one sentence
+        self.model = model.eval()           # CPU is fine for one sentence or photo
+        self.preprocess = preprocess
         self.tokenizer = open_clip.get_tokenizer(config.CLIP_MODEL)
 
     def encode(self, text):
@@ -207,20 +210,58 @@ class ClipTextEncoder:
             f = f / f.norm(dim=-1, keepdim=True)
         return f[0].float().numpy()
 
+    def encode_image(self, image):
+        with self.torch.no_grad():
+            x = self.preprocess(image.convert("RGB")).unsqueeze(0)
+            f = self.model.encode_image(x)
+            f = f / f.norm(dim=-1, keepdim=True)
+        return f[0].float().numpy()
 
-_text_encoder = None
+
+ClipTextEncoder = ClipModel                 # old name, still works
+_clip_model = None
+
+
+def get_clip_model():
+    global _clip_model
+    if _clip_model is None:
+        _clip_model = ClipModel()
+    return _clip_model
 
 
 def search_text(ds, text, k=24, restrict=None, encoder=None):
     """Find the products that best match a sentence, e.g. 'red embroidered kurta'.
     Returns (positions, scores), best first."""
-    global _text_encoder
-    if encoder is None:
-        if _text_encoder is None:
-            _text_encoder = ClipTextEncoder()
-        encoder = _text_encoder
+    encoder = encoder or get_clip_model()
     q = encoder.encode("a product photo of " + text.strip())
     return _top_k(ds.clip @ q, k, restrict)
+
+
+def colour_of_photo(image):
+    """The same 52-number colour fingerprint as the catalogue, for any photo."""
+    from extract_features import colour_histogram
+    small = image.convert("RGB")
+    small.thumbnail((256, 256))
+    v = np.sqrt(colour_histogram(small)).astype(np.float32)
+    return v / (np.linalg.norm(v) + 1e-9)
+
+
+def search_image(ds, image, k=24, method="clip", blend=0.5, restrict=None, encoder=None):
+    """Find the catalogue products that look like ANY photo (for example your own).
+    Returns (positions, scores), best first."""
+    def z(s):
+        return (s - s.mean()) / (s.std() + 1e-9)
+    if method in ("clip", "blend"):
+        clip_s = ds.clip @ (encoder or get_clip_model()).encode_image(image)
+    if method in ("colour", "blend"):
+        colour_s = ds.colour @ colour_of_photo(image)
+    if method == "clip":
+        s = clip_s
+    elif method == "colour":
+        s = colour_s
+    else:
+        s = blend * z(colour_s) + (1 - blend) * z(clip_s)
+    return _top_k(s, k, restrict)
 
 
 # ====================================================================

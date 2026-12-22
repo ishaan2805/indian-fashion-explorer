@@ -225,7 +225,14 @@ def fmt_score(method, score):
 def caption(idx, score, method):
     ds = get_dataset()
     r = ds.meta.iloc[int(idx)]
-    return f"{r['articleType']}, {r['baseColour']} · {fmt_score(method, score)}"
+    return f"{fmt_score(method, score)} · {r['articleType']}"
+
+
+def label_caption(idx):
+    """'Kurtis · 12345': the label the shop gave it, and its id."""
+    ds = get_dataset()
+    r = ds.meta.iloc[int(idx)]
+    return f"{r['articleType']} · {int(r['id'])}"
 
 
 def short_caption(idx):
@@ -325,6 +332,97 @@ def text_search(query, k=24):
     return top, sc, ""
 
 
+def photo_search(image, method="clip", blend=0.5, k=24):
+    """Your own photo -> catalogue look-alikes. Returns (positions, scores, message)."""
+    empty = (np.array([], dtype=int), np.array([]))
+    if image is None:
+        return empty + ("Upload a photo first: a product on a plain background works best.",)
+    try:
+        top, sc = va.search_image(get_dataset(), image, k=int(k), method=method, blend=float(blend))
+    except Exception as e:
+        return empty + (
+            "Photo search could not load the CLIP model "
+            f"({type(e).__name__}: {e}). Run `pip install -r requirements.txt` "
+            "and make sure you have internet the first time.",)
+    return top, sc, ""
+
+
+# ====================================================================
+# SURPRISES (made by find_surprises.py)
+# ====================================================================
+SURPRISE_FILES = ("type_consistency.csv", "confused_pairs.csv", "odd_ones_out.csv")
+
+
+@functools.lru_cache(maxsize=1)
+def _surprise_tables():
+    import pandas as pd
+    paths = [config.OUTPUTS_DIR / f for f in SURPRISE_FILES]
+    if not all(p.exists() for p in paths):
+        return None
+    cons, pairs, odd = (pd.read_csv(p) for p in paths)
+    # keep only odd ones out that are in the loaded data (same ids)
+    ds = get_dataset()
+    pos = {int(i): n for n, i in enumerate(ds.ids)}
+    odd = odd[odd["id"].isin(pos)].copy()
+    odd["item_idx"] = odd["id"].map(pos)
+    groups = (odd.groupby(["label", "looks_like"]).size()
+                 .sort_values(ascending=False))
+    groups = groups[groups >= 3]
+    return cons, pairs, odd, groups
+
+
+def surprise_choices():
+    t = _surprise_tables()
+    if t is None:
+        return []
+    return [f"Labelled {a}, looks like {b} ({n})" for (a, b), n in t[3].items()]
+
+
+def surprises_parts():
+    """(intro, table 1, table 2, table 3, outro) as markdown, for three columns side by side."""
+    t = _surprise_tables()
+    if t is None:
+        return ("**No surprise files yet.** Run `python find_surprises.py` once "
+                "(about a minute), then restart the app.", "", "", "", "")
+    cons, pairs, odd, _ = t
+    pct = cons.columns[2]
+
+    def table(title, df):
+        rows = "\n".join(f"| {r.iloc[0]} | {r[pct]:.0f}% |" for _, r in df.iterrows())
+        return f"| {title} | Same label |\n|---|---|\n{rows}"
+
+    pair_rows = "\n".join(f"| {r.type_a} / {r.type_b} | {int(r.lookalike_links):,} |"
+                           for r in pairs.head(6).itertuples())
+    intro = (f"For each of the {len(get_dataset()):,} products, I took its 10 closest CLIP look-alikes "
+             "in the whole catalogue and asked: **do they carry the same item type label?** "
+             "Where the pictures and the labels disagree, there is something to learn about the data.")
+    outro = (f"**{len(odd):,} odd ones out**: products whose 10 look-alikes almost all carry one *other* label. "
+             "Pick a group to see them, and click one to open it in the grid explorer.")
+    return (intro,
+            table("Easiest to recognise", cons.head(6)),
+            table("Hardest to recognise", cons.sort_values(pct).head(6)),
+            f"| Most mixed up | Links |\n|---|---|\n{pair_rows}",
+            outro)
+
+
+def surprises_markdown():
+    return "\n\n".join(p for p in surprises_parts() if p)
+
+
+def surprise_items(choice, limit=24):
+    """The products of one 'labelled A, looks like B' group."""
+    t = _surprise_tables()
+    if t is None or not choice:
+        return []
+    odd, groups = t[2], t[3]
+    keys = list(groups.index)
+    labels = surprise_choices()
+    if choice not in labels:
+        return []
+    a, b = keys[labels.index(choice)]
+    return [int(i) for i in odd[(odd.label == a) & (odd.looks_like == b)]["item_idx"].head(limit)]
+
+
 ABOUT_MD = """
 ## About this project
 
@@ -348,6 +446,13 @@ Citation: Aggarwal, P. (2019). *Fashion Product Images Dataset*. Kaggle.
    *original* CSV order, *random*, *by label*, or *by similarity*
    (the numbers are squashed to 2 values with PCA, then every product is given the free cell closest to its 2 values).
 4. The score under the grid tells you how well neighbouring tiles match. Compare the arrangements.
+
+### Photo search and surprises
+- **Find by photo**: upload any photo (for example a kurta you own). CLIP turns it into the same 512 numbers
+  and finds the closest catalogue products. It works best with one product on a plain background.
+- **Surprises**: `find_surprises.py` checked the 10 CLIP look-alikes of every product against its label.
+  It shows which item types CLIP recognises easily (ties, sunglasses), which it mixes up
+  (kurtas and kurtis, flats and heels, casual and sports shoes) and single products whose label looks wrong.
 
 ### Tips
 - Pick a product, then switch the arrangement: the green look-alikes move, but they stay look-alikes.

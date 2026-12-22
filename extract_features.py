@@ -44,9 +44,12 @@ N_COLOUR_BINS = 52
 
 
 def colour_histogram(path):
-    """Return a 52-number colour fingerprint for one image."""
-    with Image.open(path) as im:
-        hsv = np.asarray(im.convert("HSV"), dtype=np.uint8).reshape(-1, 3)
+    """Return a 52-number colour fingerprint for one image (a file path or a PIL image)."""
+    if isinstance(path, Image.Image):
+        hsv = np.asarray(path.convert("RGB").convert("HSV"), dtype=np.uint8).reshape(-1, 3)
+    else:
+        with Image.open(path) as im:
+            hsv = np.asarray(im.convert("RGB").convert("HSV"), dtype=np.uint8).reshape(-1, 3)
     h = hsv[:, 0].astype(np.int32)
     s = hsv[:, 1].astype(np.int32)
     v = hsv[:, 2].astype(np.int32)  # Pillow uses 0-255 for all three

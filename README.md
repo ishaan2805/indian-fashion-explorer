@@ -1,95 +1,191 @@
-# Indian Fashion Explorer (Visual Intelligence Studio mini project)
+# Indian Fashion Explorer
 
-Work in progress. Student: Ishaan Agarwal, Krea University.
+**What does a computer think belongs together, if it only looks at the pictures?**
 
-## Dataset
-Fashion Product Images (Small) by Param Aggarwal, Kaggle.
-https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
-Licence on the Kaggle page: MIT. The photos come from an online store catalogue,
-so they are NOT included in this repository. Download them yourself (see below).
-The professor approved this dataset by email.
+I arranged 44,419 fashion product photos into grids by what they look like, built two apps to click
+through them, and checked where the pictures agree with the shop's own labels and where they don't.
 
-Citation: Aggarwal, P. (2019). Fashion Product Images Dataset. Kaggle.
+*Visual Intelligence Studio mini project, Krea University, December 2026. Ishaan Agarwal.*
 
-## Setup
-```
-python -m venv .venv
-# Windows:  .venv\Scripts\activate
-# Mac/Linux: source .venv/bin/activate
+- **Report:** [add link to the PDF report]
+- **3-minute demo video:** [add YouTube link]
+
+![The same 600 products in five arrangements](outputs/grid_all_arrangements.png)
+*The same 600 products in five arrangements. Top: original file order, random, sorted by CLIP.
+Bottom: sorted by colour, sorted by the shop's labels. In the CLIP grid, shirts, trousers, bags,
+watches and shoes each find their own area without being told any labels.*
+
+---
+
+## What you can do
+
+| | |
+|---|---|
+| **Grid explorer** | Arrange products 6 ways, filter them, and **click any product**: it gets an orange frame, its look-alikes light up in green, everything else fades. |
+| **Colour vs CLIP** | Switch what "similar" means. CLIP finds the same *kind* of item; colour finds the same *colours* on anything. |
+| **Text search** | Type "red kurta" and CLIP finds matching photos without using any labels. |
+| **Find by photo** | Upload your own photo (a kurta you own, a pair of shoes) and find catalogue look-alikes. |
+| **Surprises** | See which item types CLIP mixes up, and single products whose label looks wrong. |
+
+Everything works in both a **Gradio** app and a **Streamlit** app, built on the same shared code.
+
+| Gradio: clicking a shoe lights up its look-alikes | Streamlit: a black backpack and its look-alikes |
+|---|---|
+| ![Gradio app](docs/app_gradio_click.jpg) | ![Streamlit app](docs/app_streamlit_click.jpg) |
+
+![Gradio text search for red kurta](docs/app_gradio_text_search.jpg)
+
+---
+
+## Main findings
+
+**1. Each way of sorting wins at what it was built for.** Same 600 products, five grids, scored by
+how often a tile's neighbour has the same label (random is the baseline):
+
+| Arrangement | Neighbour is the same type | Neighbour is the same colour |
+|---|---|---|
+| Original file order | 6.7% | 9.6% |
+| Random | 5.2% | 9.8% |
+| **Sorted by CLIP** | **29.3%** | 12.3% |
+| **Sorted by colour** | 11.7% | **21.3%** |
+| Sorted by the shop's labels (uses the answer) | 53.0% | 31.6% |
+
+**2. CLIP and colour mean different things by "similar".** For a red cap, CLIP finds eight caps in
+different colours. Colour finds socks, a kurta, flip-flops and a deodorant, because they share red and navy.
+
+![CLIP vs colour for a red cap](outputs/compare_49807.png)
+
+**3. The pictures and the labels often disagree** (`find_surprises.py`, all 44,419 products, 10 CLIP look-alikes each).
+Overall, 79.5% of look-alikes share the item type label. Some types are unmistakable, others blur together:
+
+| Easiest to recognise | Same label | Hardest to recognise | Same label | Most mixed-up pair | Links |
+|---|---|---|---|---|---|
+| Ties | 99% | Free Gifts | 8% | Casual / Sports Shoes | 7,707 |
+| Sunglasses | 99% | Tunics | 13% | Tops / Tshirts | 7,702 |
+| Bra | 98% | Kurtis | 18% | Flats / Heels | 4,518 |
+| Socks | 98% | Flats | 26% | Kurtas / Kurtis | 1,952 |
+
+- **Kurtis look like kurtas.** Of a kurti's 10 closest look-alikes, 53% are labelled kurtas and only 18% kurtis. The shop's line between the two is not something you can see in the photo. Tunics are the same: 35% of their look-alikes are kurtas.
+- **"Free Gifts" look like watches.** Almost half (47%) of their look-alikes are watches. That label says what the item was *for*, not what it *is*.
+- **567 odd ones out:** products whose 10 look-alikes almost all carry one other label, for example
+  sports shoes that look like casual shoes, flats that look like heels, laptop bags that look like handbags.
+- **The "Ethnic" usage tag** (3,208 items) also covers earrings, shoes and bags, not only ethnic clothing.
+
+The full numbers are in `outputs/`: `arrangement_scores.csv`, `type_consistency.csv`,
+`confused_pairs.csv` and `odd_ones_out.csv`.
+
+---
+
+## Run it
+
+You need Python 3.9 or newer. On a Mac with an Apple chip, CLIP uses the GPU automatically.
+
+### 1. Set up (once)
+```bash
+git clone https://github.com/ishaan2805/indian-fashion-explorer.git
+cd indian-fashion-explorer
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Step 1: prepare the data
-1. Download the dataset from Kaggle and put it in `data/` (see `data/README.txt`).
-2. Quick test on 500 items:   `python prepare_dataset.py --limit 500`
-3. Full run (about 44,000 items): `python prepare_dataset.py`
-
-This creates `metadata.csv`, a `thumbs/` folder and `prepare_report.txt`.
-
-## Step 2: extract features
+### 2. Get the photos (once)
+The photos are not in this repository (see *Dataset* below). Download
+[Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small)
+from Kaggle, unzip it, and put `styles.csv` and the `images/` folder inside `data/`. Then:
+```bash
+python prepare_dataset.py          # cleans the table and makes 128 px thumbnails (a few minutes)
 ```
-pip install -r requirements.txt        # installs torch + open_clip (a few minutes)
-python extract_features.py --limit 200 # quick test
-python extract_features.py             # all items
+
+### 3. Features: already included
+`embeddings.npy` (CLIP) and `colour_features.npy` are in the repository, so you can skip this step.
+To recompute them yourself (about 5 minutes on an Apple chip):
+```bash
+python extract_features.py
 ```
-Two feature types are saved, in the same order as `metadata.csv`:
-- `colour_features.npy`: 52-bin colour histogram per product (HSV, white photo
-  background ignored, square-rooted so cosine similarity works as a histogram match)
-- `embeddings.npy`: CLIP ViT-B/32 (OpenAI weights, "ViT-B-32-quickgelu" in open_clip) image embedding, 512 numbers per product, length 1
-- `feature_ids.npy`: product ids in that same order
 
-CLIP progress is cached in `cache/`, so an interrupted run can be restarted.
-
-## Step 3: similarity and grids
-`visual_analysis.py` is the shared brain (load data, similarity search, text search,
-filters, grid arrangements). `grid_generator.py` is the native-Python entry point.
+### 4. Open an app
+```bash
+python app_gradio.py               # opens http://127.0.0.1:7860
+streamlit run app_streamlit.py     # opens http://localhost:8501 (press Enter if it asks for an email)
 ```
-python grid_generator.py                         # 5 grids of 600 random items + score table
-python grid_generator.py --ethnic                # same, ethnic wear only
-python grid_generator.py --compare 15970         # colour vs CLIP neighbours of one product
-python grid_generator.py --compare-random 6      # same, for 6 random products
-python grid_generator.py --search "red kurta"    # text search with CLIP
-python grid_generator.py --poster                # every item in one big similarity picture
+Stop an app with **Control + C** in the Terminal. The first text or photo search downloads the
+CLIP model (about 350 MB) and takes 20 to 30 seconds.
+
+### 5. Native Python (no app)
+```bash
+python grid_generator.py                       # 5 grids of 600 products + score table
+python grid_generator.py --ethnic              # same, only items tagged "Ethnic"
+python grid_generator.py --compare 49807       # colour vs CLIP look-alikes of one product
+python grid_generator.py --search "red kurta"  # text search
+python grid_generator.py --poster              # every product in one big similarity picture
+python find_surprises.py                       # where pictures and labels disagree (about a minute)
 ```
-Pictures and `arrangement_scores.csv` are saved in `outputs/` (committed to GitHub, as the
-professor suggested: small thumbnail grids are fine, the full photo folder is not).
+All pictures and tables are saved in `outputs/`.
 
-Similarity: cosine similarity on unit-length features (CLIP embedding, colour histogram,
-or a z-score blend of both). Grid arrangements: original CSV order, random (fixed seed),
-similarity (PCA to 2D, then optimal assignment of items to grid cells), and by label.
-Neighbour scores: average cosine similarity of each tile with its right and lower neighbour,
-and the share of neighbouring tiles with the same label.
+---
 
-## Next steps (coming)
-Gradio app, Streamlit app, report, video.
+## How it works
 
-## AI use disclosure
+1. **Clean the data** (`prepare_dataset.py`). 22 broken CSV rows skipped, 44,424 rows read,
+   5 images missing: **44,419 products** kept. Each has gender, category, item type, colour,
+   season, year, usage and name. The original photos are only 60 x 80 pixels; they are padded to
+   128 px square thumbnails.
+2. **Turn each photo into numbers** (`extract_features.py`), two ways:
+   - **Colour:** a 52-bin colour histogram (HSV, white background ignored, square-rooted).
+   - **CLIP:** ViT-B/32 with OpenAI weights (`ViT-B-32-quickgelu` in open_clip): 512 numbers that
+     describe what the photo shows. 307 seconds for all products on an Apple M-series GPU.
+3. **Similarity** (`visual_analysis.py`): all features have length 1, so cosine similarity is a dot
+   product. A *blend* mixes CLIP and colour after turning each into a z-score.
+4. **Grids**: PCA squashes the features to 2D, then every product gets the grid cell closest to its
+   2D position (optimal assignment, `scipy.optimize.linear_sum_assignment`, up to 2,500 items; a
+   faster row-and-sort layout above that). Each grid is scored by how similar neighbouring tiles are.
+5. **Text and photo search**: CLIP turns a sentence or any photo into the same 512 numbers.
+6. **Surprises** (`find_surprises.py`): the 10 nearest CLIP neighbours of every product, compared
+   with its label.
+7. **Apps**: `app_core.py` holds all app logic, so `app_gradio.py` and `app_streamlit.py` stay thin
+   and always give the same answers.
+
+```
+prepare_dataset.py  -> metadata.csv, thumbs/
+extract_features.py -> embeddings.npy, colour_features.npy, feature_ids.npy
+visual_analysis.py  (similarity, search, grid layouts, scores)
+  ├── grid_generator.py, find_surprises.py   (native Python, writes outputs/)
+  └── app_core.py
+        ├── app_gradio.py
+        └── app_streamlit.py
+```
+
+---
+
+## Dataset
+
+**Fashion Product Images (Small)** by Param Aggarwal, Kaggle (licence on the Kaggle page: MIT).
+Version: the "small" set with 60 x 80 px images and `styles.csv`, downloaded December 2026.
+
+Citation: Aggarwal, P. (2019). *Fashion Product Images Dataset*. Kaggle.
+https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
+
+The photos come from an online store's catalogue, so they are **not** included here. The repository
+keeps only small thumbnail grids in `outputs/` and the screenshots in `docs/`, as agreed with the
+course instructor, plus the derived numbers (`metadata.csv` and the feature files).
+
+## Limitations
+
+- The photos are tiny (60 x 80 px), so CLIP cannot see fabric, print or embroidery.
+- The colour histogram ignores *where* colours are, so a red cap and red flip-flops look alike.
+- A flat grid squashes 512 dimensions into 2, so some neighbours will always be unfair.
+- The label scores rely on the shop's labels, which are sometimes wrong (see *Surprises*).
+- Only one model was tried (CLIP ViT-B/32). A fashion-specific model might separate kurtas, kurtis and tunics better.
+
+## AI use and disclosure
+
 | Tool | How it was used | What was checked or modified |
 |---|---|---|
-| Claude | Helped plan the project and write code | (fill in as you go) |
+| Claude (Anthropic) | Helped choose the dataset and explained CLIP, cosine similarity and PCA. | I checked the dataset licence and got the instructor's approval by email before starting. |
+| Claude (Anthropic) | Wrote the first version of all code: preparation, features, grids, apps, surprise analysis. | I ran every step on the full dataset on my own Mac, fixed version errors with it, and clicked through both apps. |
+| Claude (Anthropic) | Suggested the neighbour scores and helped write the report and this README. | I checked every number against the CSV files in `outputs/` and looked at the example images myself. |
 
 ## Collaboration
-Collaborators: none (fill in if that changes)
 
-
-## Step 4: the two apps
-
-Both apps use the same code (`app_core.py` on top of `visual_analysis.py`), so they behave the same.
-
-```bash
-python app_gradio.py          # opens http://127.0.0.1:7860
-streamlit run app_streamlit.py  # opens http://localhost:8501
-```
-
-What you can do in either app:
-1. Pick an arrangement (similarity by CLIP / colour / blend, original, random, by label), optionally filter
-   (gender, category, item type, colour, "Ethnic" tag) and press **Build grid**. The grid shows how well
-   neighbours match (same item type %, same colour %).
-2. **Click any product**: it gets an orange frame, its look-alikes get green frames and the rest fades.
-   Details, a look-alike gallery and a colour-vs-CLIP comparison appear below/beside.
-3. Switch the similarity method (CLIP, colour, blend), the number of look-alikes, and whether to search
-   inside the grid or the whole dataset.
-4. **Text search**: type a few words (e.g. "red embroidered kurta"); CLIP's text encoder finds matching photos.
-5. Jump to a product by id, or press **Random product**.
-
-Both apps load the cached features from `cache/` (no recomputing).
+None. This is my individual project.
