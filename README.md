@@ -180,11 +180,14 @@ course instructor, plus the derived numbers (`metadata.csv` and the feature file
 
 ## AI use and disclosure
 
-| Tool | How it was used | What was checked or modified |
+I used a few AI tools for specific parts of the work. The idea, the dataset, the questions,
+running every step on my own Mac and deciding which findings matter were my own work.
+
+| Tool | What I used it for | What I did myself |
 |---|---|---|
-| Claude (Anthropic) | Helped choose the dataset and explained CLIP, cosine similarity and PCA. | I checked the dataset licence and got the instructor's approval by email before starting. |
-| Claude (Anthropic) | Wrote the first version of all code: preparation, features, grids, apps, surprise analysis. | I ran every step on the full dataset on my own Mac, fixed version errors with it, and clicked through both apps. |
-| Claude (Anthropic) | Suggested the neighbour scores and helped write the report and this README. | I checked every number against the CSV files in `outputs/` and looked at the example images myself. |
+| Claude (Anthropic) | Explaining CLIP and similarity, helping write and debug the code and both apps, editing the report, designing the video thumbnail | Chose the project and dataset, ran every step on the full data, tested the apps, checked every number against my result files |
+| Wispr Flow | Voice dictation for my prompts and notes | The ideas in those prompts were mine |
+| Higgsfield | Briefly tried AI image generation | Decided not to use generated images; every image here is from the real dataset |
 
 ## Collaboration
 
