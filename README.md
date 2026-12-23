@@ -7,8 +7,8 @@ through them, and checked where the pictures agree with the shop's own labels an
 
 *Visual Intelligence Studio mini project, Krea University, December 2026. Ishaan Agarwal.*
 
-- **Report:** [add link to the PDF report]
-- **3-minute demo video:** [add YouTube link]
+- **Report:** https://docs.google.com/document/d/1KvQiODuPe8SRJ_i8i_3qIVEgVoIufvFP1fSW_krSqvs/edit?usp=sharing
+- **3-minute demo video:** https://www.youtube.com/watch?v=7MVjN-uonCQ
 
 ![The same 600 products in five arrangements](outputs/grid_all_arrangements.png)
 *The same 600 products in five arrangements. Top: original file order, random, sorted by CLIP.
